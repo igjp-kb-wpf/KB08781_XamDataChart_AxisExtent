@@ -1,0 +1,34 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:XamDataChart_AxisExtent"
+        xmlns:ig="http://schemas.infragistics.com/xaml" x:Class="XamDataChart_AxisExtent.MainWindow"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="500" Width="600">
+    <Grid>
+        <ig:XamDataChart x:Name="xamDataChart1">
+            <ig:XamDataChart.Axes>
+                <ig:CategoryXAxis x:Name="xAxis1" ItemsSource="{Binding Data1}" Label="{}{Country}" />
+                <ig:NumericYAxis  x:Name="yAxis1" >
+                    <ig:NumericYAxis.LabelSettings>
+                        <ig:AxisLabelSettings Extent="70" />
+                    </ig:NumericYAxis.LabelSettings>
+                </ig:NumericYAxis>
+                <ig:NumericYAxis  x:Name="yAxis2" >
+                    <ig:NumericYAxis.LabelSettings>
+                        <ig:AxisLabelSettings Location="OutsideRight" Extent="100" />
+                    </ig:NumericYAxis.LabelSettings>
+                </ig:NumericYAxis>
+            </ig:XamDataChart.Axes>
+            <ig:XamDataChart.Series>
+                <ig:ColumnSeries ItemsSource="{Binding Data1}"
+                  ValueMemberPath="Coal"
+                  XAxis="{Binding ElementName=xAxis1}"
+                  YAxis="{Binding ElementName=yAxis1}">
+                </ig:ColumnSeries>
+            </ig:XamDataChart.Series>
+        </ig:XamDataChart>
+    </Grid>
+</Window>
